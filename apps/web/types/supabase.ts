@@ -99,6 +99,26 @@ export type Database = {
         }
         Relationships: []
       }
+      deposit_adjustments: {
+        Row: {
+          account_id: string
+          applied_cents: number
+          created_at: string
+          deposit_transaction_id: string
+          id: string
+          kind: string
+          ledger_transaction_id: string | null
+          requested_cents: number
+          resolved_at: string | null
+          shortfall_cents: number
+          status: string
+          stripe_key: string
+          stripe_payment_intent: string
+        }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
       escrows: {
         Row: {
           amount_cents: number
@@ -250,6 +270,22 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      close_deposit_dispute: {
+        Args: { p_amount_cents: number; p_dispute_id: string; p_outcome: string; p_payment_intent_id: string }
+        Returns: Json
+      }
+      open_deposit_dispute: {
+        Args: { p_amount_cents: number; p_dispute_id: string; p_payment_intent_id: string }
+        Returns: Json
+      }
+      record_deposit_outcome: {
+        Args: { p_account_id: string; p_outcome: string; p_payment_intent_id: string; p_reason: string }
+        Returns: Json
+      }
+      record_deposit_refund: {
+        Args: { p_charge_id: string; p_payment_intent_id: string; p_total_refunded_cents: number }
+        Returns: Json
+      }
       confirm_withdrawal: {
         Args: { p_stripe_reference: string; p_transaction_id: string }
         Returns: Json
